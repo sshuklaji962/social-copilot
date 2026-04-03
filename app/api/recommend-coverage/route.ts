@@ -93,13 +93,16 @@ export async function POST(req: Request) {
       return NextResponse.json(recommendation, { status: 200 });
       
     } catch (aiError) {
-      console.error('Gemini API Error:', aiError);
+      const errorMessage = aiError instanceof Error ? aiError.message : String(aiError);
+      console.error('Gemini API Error Detail:', errorMessage);
+      
       // Fallback gracefully to the local rule-based system
       const fallbackRec = getFallbackRecommendation(session);
       return NextResponse.json(fallbackRec, { status: 200 });
     }
   } catch (error) {
-    console.error('API Route Core Error:', error);
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    console.error('API Route Core Error:', errorMessage);
     return NextResponse.json({ error: 'Internal server error while processing quotation.' }, { status: 500 });
   }
 }
