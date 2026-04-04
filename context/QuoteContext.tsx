@@ -83,12 +83,23 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
   // Restore session from localStorage or create new one on mount
   useEffect(() => {
     const saved = loadSession();
-    if (saved) {
-      setSession(saved);
-    } else {
-      setSession(createInitialSession());
-    }
-    isInitialized.current = true;
+    setTimeout(() => {
+      if (saved) {
+        // Hydrate missing dates and ID for legacy or broken sessions
+        let updated = { ...saved };
+        if (!updated.id) { updated.id = generateQuoteId(); }
+        if (!updated.createdAt) { updated.createdAt = new Date().toISOString(); }
+        if (!updated.expiresAt) {
+          const exp = new Date();
+          exp.setDate(exp.getDate() + 30);
+          updated.expiresAt = exp.toISOString();
+        }
+        setSession(updated);
+      } else {
+        setSession(createInitialSession());
+      }
+      isInitialized.current = true;
+    }, 0);
   }, []);
 
   // Auto-save to localStorage on every state change (after init)

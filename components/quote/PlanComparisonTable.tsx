@@ -44,8 +44,8 @@ export default function PlanComparisonTable({ recommendedPlan }: PlanComparisonT
                     )}
                   >
                     {isRecommended && (
-                      <div className="absolute top-0 left-0 right-0 flex justify-center -translate-y-1/2">
-                        <span className="rounded-full bg-amber-400 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#1F4E79] shadow-sm">
+                      <div className="absolute top-1.5 left-0 right-0 flex justify-center">
+                        <span className="rounded-full bg-amber-400 px-2 py-1 text-[8px] font-black uppercase tracking-widest text-[#1F4E79] shadow-sm">
                           AI Recommended
                         </span>
                       </div>

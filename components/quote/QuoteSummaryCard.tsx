@@ -29,12 +29,12 @@ export default function QuoteSummaryCard({ session }: QuoteSummaryCardProps) {
         <div className="flex flex-wrap items-center gap-4 text-slate-600">
           <div className="flex items-center gap-1">
             <span className="font-semibold text-slate-800">Generated:</span>
-            {format(new Date(session.createdAt), 'MMM dd, yyyy')}
+            {session.createdAt && !isNaN(new Date(session.createdAt).getTime()) ? format(new Date(session.createdAt), 'MMM dd, yyyy') : 'N/A'}
           </div>
           <div className="flex items-center gap-1">
             <Calendar className="size-4 text-slate-400" />
             <span className="font-semibold text-slate-800">Valid Till:</span>
-            {format(new Date(session.expiresAt), 'MMM dd, yyyy')}
+            {session.expiresAt && !isNaN(new Date(session.expiresAt).getTime()) ? format(new Date(session.expiresAt), 'MMM dd, yyyy') : 'N/A'}
           </div>
         </div>
       </div>

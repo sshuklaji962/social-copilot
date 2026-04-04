@@ -170,7 +170,7 @@ export default function FamilyMembersPage() {
           <div className="mb-8 flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 py-16 text-center text-slate-400">
             <Users className="mb-4 size-12 opacity-40" />
             <p>No family members added yet.</p>
-            <p className="text-sm">Click "Add Member" to include dependents.</p>
+            <p className="text-sm">Click &quot;Add Member&quot; to include dependents.</p>
           </div>
         ) : (
           <div className="space-y-6">

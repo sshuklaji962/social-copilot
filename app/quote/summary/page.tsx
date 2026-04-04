@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { ChevronLeft, Download, RotateCcw, Share2, Mail, Loader2 } from 'lucide-react';
 import Navbar from '@/components/landing/Navbar';
@@ -19,23 +19,23 @@ export default function SummaryPage() {
   const router = useRouter();
   const { session, resetSession } = useQuoteContext();
   const { generatePDF, isGenerating } = usePDFGeneration();
-  const [encodedSummary, setEncodedSummary] = useState('');
 
   useEffect(() => {
     if (!session.quoteBreakdown || !session.selectedPlan) {
       router.replace('/quote/breakdown');
-      return;
     }
+  }, [session, router]);
 
-    // Build shareable strings
+  const encodedSummary = useMemo(() => {
+    if (!session.quoteBreakdown || !session.selectedPlan) return '';
     const plan = session.selectedPlan.name;
     const premium = formatCurrency(session.quoteBreakdown.totalAnnualPremium);
-    const date = format(new Date(session.expiresAt), 'MMM dd, yyyy');
-    const text = `Hi! I just generated a health insurance quote on InsureWise.\n\nPlan: ${plan} Coverage\nPremium: ${premium} / year\nValid Until: ${date}\n\nCheck out InsureWise to get your own AI-powered quote!`;
-    const encoded = encodeURIComponent(text);
-    setEncodedSummary(encoded);
-
-  }, [session, router]);
+    const dateStr = session.expiresAt && !isNaN(new Date(session.expiresAt).getTime()) 
+      ? format(new Date(session.expiresAt), 'MMM dd, yyyy') 
+      : 'N/A';
+    const text = `Hi! I just generated a health insurance quote on InsureWise.\n\nPlan: ${plan} Coverage\nPremium: ${premium} / year\nValid Until: ${dateStr}\n\nCheck out InsureWise to get your own AI-powered quote!`;
+    return encodeURIComponent(text);
+  }, [session]);
 
   const handleBack = () => {
     router.push('/quote/breakdown');

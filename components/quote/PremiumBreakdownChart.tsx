@@ -17,6 +17,21 @@ interface PremiumBreakdownChartProps {
   breakdown: QuoteBreakdown;
 }
 
+const CustomTooltip = ({ active, payload }: any) => {
+  if (active && payload && payload.length) {
+    const data = payload[0].payload;
+    return (
+      <div className="rounded-lg border border-slate-200 bg-white p-3 shadow-lg">
+        <p className="font-bold text-slate-700">{data.name}</p>
+        <p className="mt-1 font-medium" style={{ color: data.fill }}>
+          {data.type === 'discount' ? '−' : ''}{formatCurrency(Math.abs(data.amount))}
+        </p>
+      </div>
+    );
+  }
+  return null;
+};
+
 export default function PremiumBreakdownChart({ breakdown }: PremiumBreakdownChartProps) {
   // Let's build a dataset for a horizontal bar chart where we show the components contributing to the final cost.
   
@@ -47,20 +62,6 @@ export default function PremiumBreakdownChart({ breakdown }: PremiumBreakdownCha
     }
   ];
 
-  const CustomTooltip = ({ active, payload }: any) => {
-    if (active && payload && payload.length) {
-      const data = payload[0].payload;
-      return (
-        <div className="rounded-lg border border-slate-200 bg-white p-3 shadow-lg">
-          <p className="font-bold text-slate-700">{data.name}</p>
-          <p className="mt-1 font-medium" style={{ color: data.fill }}>
-            {data.type === 'discount' ? '−' : ''}{formatCurrency(Math.abs(data.amount))}
-          </p>
-        </div>
-      );
-    }
-    return null;
-  };
 
   return (
     <div className="h-full min-h-[400px] w-full rounded-2xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm flex flex-col">

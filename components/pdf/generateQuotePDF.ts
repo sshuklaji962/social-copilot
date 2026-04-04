@@ -2,7 +2,9 @@ import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { format } from 'date-fns';
 import type { QuoteSession } from '@/types/quote';
-import { formatCurrency } from '@/lib/utils';
+import { formatCurrency as formatCurrencyBase } from '@/lib/utils';
+
+const formatCurrency = (amount: number) => formatCurrencyBase(amount).replace(/₹/g, 'Rs. ');
 
 export function generateQuotePDF(session: QuoteSession): jsPDF {
   const doc = new jsPDF();
@@ -53,8 +55,11 @@ export function generateQuotePDF(session: QuoteSession): jsPDF {
   
   const generatedDate = new Date(session.createdAt);
   const validUntil = new Date(session.expiresAt);
-  doc.text(`Generated On: ${format(generatedDate, 'PPP')}`, pageWidth / 2, 102, { align: 'center' });
-  doc.text(`Valid Until: ${format(validUntil, 'PPP')}`, pageWidth / 2, 109, { align: 'center' });
+  const genStr = session.createdAt && !isNaN(generatedDate.getTime()) ? format(generatedDate, 'PPP') : 'N/A';
+  const valStr = session.expiresAt && !isNaN(validUntil.getTime()) ? format(validUntil, 'PPP') : 'N/A';
+
+  doc.text(`Generated On: ${genStr}`, pageWidth / 2, 102, { align: 'center' });
+  doc.text(`Valid Until: ${valStr}`, pageWidth / 2, 109, { align: 'center' });
 
   // Divider
   doc.setDrawColor(primaryBlue);
