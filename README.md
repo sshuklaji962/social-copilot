@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# InsureWise
 
-## Getting Started
+**Get Your AI-Powered Health Insurance Quote in Minutes.**
 
-First, run the development server:
+InsureWise is a modern, premium health insurance platform designed to simplify the complex process of finding the right coverage. By leveraging advanced AI and a focus on user experience, InsureWise provides personalized, data-driven insurance recommendations for families and individuals.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ Key Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- 🤖 **AI-Powered Recommendations**: Harness the power of Google Gemini AI to receive tailored insurance advice based on your specific health and lifestyle needs.
+- 👨‍👩‍👧‍👦 **Family-First Quotes**: Seamlessly generate quotes for your entire family, with granular control over individual coverage options.
+- 📊 **Interactive Plan Comparisons**: Compare multiple insurance plans side-by-side with clear, visual breakdowns of benefits and premiums.
+- 📄 **Professional PDF Export**: Instantly generate and download professional quote summaries to share with family or keep for your records.
+- 🎨 **Premium Modern UI**: Experience a fluid, responsive interface built with TailwindCSS 4 and brought to life with Framer Motion animations.
+- 📈 **Data-Driven Insights**: Visualize your coverage and premium breakdowns with interactive charts powered by Recharts.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🛠️ Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
+- **Styling**: [TailwindCSS 4](https://tailwindcss.com/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **AI Integration**: [Google Generative AI (Gemini)](https://ai.google.dev/)
+- **UI Components**: [Shadcn UI](https://ui.shadcn.com/) + [Lucide Icons](https://lucide.dev/)
+- **Charts**: [Recharts](https://recharts.org/)
+- **Documents**: [jsPDF](https://github.com/parallax/jsPDF) & [jsPDF-AutoTable](https://github.com/simonbengtsson/jsPDF-AutoTable)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🚀 Getting Started
 
-## Deploy on Vercel
+### Prerequisites
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Node.js 18+ 
+- An API Key for [Google Gemini AI](https://aistudio.google.com/)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone <repository-url>
+   cd insure-wise
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Configure Environment Variables:**
+   Create a `.env.local` file in the root directory and add your Google Gemini API key:
+   ```env
+   NEXT_PUBLIC_GEMINI_API_KEY=your_gemini_api_key_here
+   ```
+
+4. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+
+5. **Visit the app:**
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## 📂 Project Structure
+
+- `app/`: Next.js App Router pages and layouts.
+- `components/`: Reusable React components (UI, Quote forms, Landing sections).
+- `context/`: Application state management (e.g., QuoteContext).
+- `lib/`: Utility functions and shared logic (e.g., Gemini AI client).
+- `public/`: Static assets (images, icons).
+- `types/`: Shared TypeScript interfaces and types.
+
+---
+
+## ⚖️ Disclaimer
+
+*InsureWise is a demonstration application. No real insurance policies are issued, and quotes provided are for illustrative purposes only.*
+
+---
+© 2026 InsureWise. Built with ❤️ for better healthcare accessibility.
